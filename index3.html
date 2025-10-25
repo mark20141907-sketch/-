@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style3.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карликовий тушканчик</title>
+    <div class="text">
+    <h1>Карликовий тушканчик</h1>
+</head>
+<body>
+    <button id="themeBtn">Темрява - темна тема</button>
+    <input id="name" placeholder="Ввести ім'я">
+    <div class="container">
+  <img src="img/Карликовий.png" alt="Фото" class="image">
+  <div class="text">Карликовий тушканчик - це невеликий гризун, що мешкає в пустелях і напівпустелях. Він має короткий хвіст, великі очі та вуха, а також довгі задні кінцівки, які дозволяють йому стрибати. Живиться зеленню та насінням посухостійких рослин.</div>
+</div>
+    <script>
+    let user_name = 'Марк'
+
+    alert('Карликовий тушканчик', user_name ,'!')
+    function createSnowflake() {
+    const snowflake = document.createElement("div");
+    snowflake.textContent = "🐹";
+    snowflake.style.position = "absolute";
+    snowflake.style.left = Math.random() * window.innerWidth -50+ "px";
+    snowflake.style.fontSize = Math.random() * 20 + 10 + "px";
+    document.body.appendChild(snowflake);
+
+    let top = -20;
+    function fall() {
+        top += 2;
+        snowflake.style.top = top -50+ "px";
+        if (top < window.innerHeight) {
+            requestAnimationFrame(fall);
+        } else {
+            snowflake.remove();
+        }
+    }
+    fall();
+}
+setInterval(createSnowflake, 200);
+</script>
+</body>
+</html>

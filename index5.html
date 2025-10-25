@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style5.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Єгипетський тушканчик</title>
+    <div class="text">
+    <h1>Єгипетський тушканчик</h1>
+</head>
+<body>
+    <div class="container">
+  <img src="img/Єгипетський" alt="Фото" class="image">
+  <div class="text">Єгипетський тушканчик (Jaculus jaculus) - це невеликий гризун, що мешкає у пустелях та напівпустелях, відомий своїми великими задніми лапами та здатністю стрибати, що нагадує кенгуру.</div>
+</div>
+    <script>
+    let user_name = 'Марк'
+
+    alert('Єгипетський тушканчик', user_name ,'!')
+    function createSnowflake() {
+    const snowflake = document.createElement("div");
+    snowflake.textContent = "🐹";
+    snowflake.style.position = "absolute";
+    snowflake.style.left = Math.random() * window.innerWidth -50+ "px";
+    snowflake.style.fontSize = Math.random() * 20 + 10 + "px";
+    document.body.appendChild(snowflake);
+
+    let top = -20;
+    function fall() {
+        top += 2;
+        snowflake.style.top = top -50+ "px";
+        if (top < window.innerHeight) {
+            requestAnimationFrame(fall);
+        } else {
+            snowflake.remove();
+        }
+    }
+    fall();
+}
+setInterval(createSnowflake, 200);
+</script>
+</body>
+</html>
